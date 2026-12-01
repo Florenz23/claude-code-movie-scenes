@@ -25,6 +25,7 @@ await p.goto(`http://127.0.0.1:${srv.address().port}/${page}`);
 for (let i = 0; i < 300 && !(await p.evaluate('!!window.__ready')); i++) { if (fatal) { console.log('page failed to load:', fatal); process.exit(1); } await new Promise(r => setTimeout(r, 200)); }
 const { width: W, height: H, fps: FPS, frames: N } = await p.evaluate('window.__info');
 await p.setViewportSize({ width: W, height: H });
+await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));   // let the new size settle before frame 0
 const n = f => String(f).padStart(4, '0');
 const shot = async f => { await p.evaluate(f => window.__paint(f), +f); await p.screenshot({ path: `${out}/${n(f)}.png`, clip: { x: 0, y: 0, width: W, height: H } }); };
 const [a, z] = mode === 'all' ? [0, N - 1] : mode === 'range' ? [+rest[0], +rest[1]] : [0, 0];

@@ -78,7 +78,8 @@ uv run tools/cuts.py work/<name>/ref --sheet work/<name>/cuts.jpg --json work/<n
 
 It prints `cuts: 0,14,89,150,198,240`: the first frame of every shot, then the frame count. Every later tool takes
 that list. **Open the sheet and check each cut and each near miss**: a whip pan or a flash reads as a cut, a dissolve
-reads as none. Correct the list by hand. Cuts must be exact to the frame; a cut two frames off fails validation.
+reads as none. Correct the list by hand. Cuts must be exact to the frame; a cut two frames off fails validation. No cuts at all
+(`0,<frames>`) is a single shot: confirm it on the reference sheets of step 3.
 
 ### 3. Read the clip before you stage anything
 
@@ -132,7 +133,8 @@ Copy `examples/template.json` to `work/<name>/scene.json` and replace everything
   on the frame's shape, and a film clip is rarely 16:9. Read screen spots off
   `uv run tools/grid.py work/<name>/ref/0000.png work/<name>/grid-0000.jpg`.
 
-Worlds: no `world` gives a white floor with a 1 m grid, which is the right start. `"world": "snow"` and `"park"`
+Worlds: no `world` gives a white floor with a 1 m grid, which is the right start. For a wide landscape raise `floor`,
+add `fog` for haze, and keep far masses within the draw distance (see the header of `scene.js`). `"world": "snow"` and `"park"`
 exist for the examples; a new setting is a new function in `scene.js`, and it only has to get the big masses right
 (where is ground, where is sky, where is a wall of trees or houses).
 

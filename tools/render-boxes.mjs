@@ -12,6 +12,6 @@ const b = await chromium.launch({ channel: 'chrome' }).catch(() => chromium.laun
 p.on('pageerror', e => console.log('ERR', e.message));
 await p.goto(`http://127.0.0.1:${srv.address().port}/${page}`);
 for (let i = 0; i < 300 && !(await p.evaluate('!!window.__ready')); i++) await new Promise(r => setTimeout(r, 200));
-const info = await p.evaluate('window.__info'), z = zArg ?? info.frames - 1; await p.setViewportSize({ width: info.width, height: info.height });
+const info = await p.evaluate('window.__info'), z = zArg ?? info.frames - 1; await p.setViewportSize({ width: info.width, height: info.height }); await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
 const res = await p.evaluate(([a, z]) => { const o = {}; for (let f = a; f <= z; f++) o[f] = window.__boxes(f); return o; }, [+a, +z]);
 fs.writeFileSync(out, JSON.stringify(res)); console.log('wrote', out, Object.keys(res).length, 'frames'); await b.close(); srv.close();

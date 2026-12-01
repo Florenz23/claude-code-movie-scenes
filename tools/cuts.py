@@ -61,4 +61,4 @@ if a.sheet:
         lab = np.zeros((180, 150, 3), np.uint8); cv2.putText(lab, kind, (6, 80), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2)
         cv2.putText(lab, f'at f{i}', (6, 110), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2); rows.append(np.hstack([lab] + row))
     if rows: cv2.imwrite(a.sheet, np.vstack(rows), [cv2.IMWRITE_JPEG_QUALITY, 82]); print('sheet', a.sheet)
-    else: print('no cuts found: no sheet written')
+    else: print('no cuts found: one continuous shot (check it on the reference sheets, tools/pair-sheets.py REF - OUT)')

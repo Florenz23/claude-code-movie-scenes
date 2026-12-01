@@ -4,6 +4,10 @@
 // Spec, in short (metres, seconds, degrees for fov, radians for rotations; y is up; keyframes are [t, ...values]):
 //   duration, fps, size [W, H] (optional, default 1280 x 720)
 //   world: 'snow' (a ski run: slope, run_half, pines [[x, z, scale]], clearings [[x, z, r]]) | 'park' | none (white 1 m grid floor)
+//   floor: size of the grid floor in metres (default 20; make it bigger for wide shots). No world has no fog: add
+//   fog [near, far] for haze. far: the draw distance (default the larger of 400 and 1.5 x floor); anything farther is cut.
+//   Shape sizes: box [w, h, d], sphere [radius], cone and cylinder [radius, height]. Everything is centred on its key
+//   point, so a block standing on the floor has y = half its height.
 //   objects: [{ name, color, keys [[t, x, y, z]], and either
 //       shape: 'box' | 'sphere' | 'cone' | 'cylinder' with size (a block: the default way to start), or
 //       model: one of MODELS below (human, robot, skier, raptor, trex, ...),
@@ -399,7 +403,8 @@ export function buildScene(W, Hh, spec) {
   // distance an object has travelled by time t (drives the run cycle of people and the T-rex)
   const travelled = (o, t) => { let d = 0, q = objectPos(o, 0, spec.duration); for (let u = 0.02; u <= t + 1e-9; u += 0.02) { const p = objectPos(o, u, spec.duration); d += Math.hypot(p[0] - q[0], p[2] - q[2]); q = p; } return d; };
 
-  const camera = new THREE.PerspectiveCamera(spec.camera.fov, W / Hh, 0.1, 400);
+  const camera = new THREE.PerspectiveCamera(spec.camera.fov, W / Hh, 0.1, spec.far || Math.max(400, F * 1.5));   // far: draw distance (m)
+  if (spec.fog) scene.fog = new THREE.Fog(scene.background, spec.fog[0], spec.fog[1]);   // fog [near, far] in metres: haze for a landscape
   function paint(f) {
     const t = f / spec.fps;
     for (const { o, m } of items) {
