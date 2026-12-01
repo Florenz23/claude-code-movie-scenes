@@ -1,0 +1,18 @@
+{
+  "name": "scene-from-clip",
+  "private": true,
+  "type": "module",
+  "description": "Rebuild a short film clip as a three.js block scene, measure it against the original, and use it as the layout guide for AI stills and video. A Claude Code skill plus its tools and a worked example.",
+  "scripts": {
+    "serve": "node tools/serve.mjs",
+    "render:ski": "node render.mjs \"scene.html?spec=examples/ski/ski.json\" work/ski/render all --mp4 work/ski/render.mp4",
+    "render:bolt": "node render.mjs \"scene.html?spec=examples/ski/ski-bolt.json\" work/ski-bolt/render all --mp4 work/ski-bolt/render.mp4",
+    "render:blocks": "node render.mjs \"scene.html?spec=examples/blocks/blocks.json\" work/blocks/render all --mp4 work/blocks/render.mp4"
+  },
+  "dependencies": {
+    "three": "0.160.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.48.0"
+  }
+}

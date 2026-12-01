@@ -1,0 +1,34 @@
+{
+  "about": "A colour-coded block scene (10 s): 8 objects in 8 signal colours on a 1 m grid, one continuous camera (hold, orbit while dropping, dolly in, pan, crane up). Read by scene.js (render) and tools/frame-match.py (metric). Units metres / degrees / seconds. Keyframes: [t, ...]; between two keys the value is interpolated with the segment's ease ('smooth' = smoothstep, 'linear'). Camera keys are cylindrical around the origin: angle (0 = front, +z side; 90 = right, +x side), radius, height, plus the look_at point.",
+  "duration": 10,
+  "fps": 24,
+  "objects": [
+    { "name": "red_cube",      "shape": "box",      "size": [1, 1, 1],     "color": "#d62828", "hue": [[345, 360], [0, 15]], "keys": [[0, -2, 0.5, 0]] },
+    { "name": "blue_sphere",   "shape": "sphere",   "size": [0.5],         "color": "#1f4fd6", "hue": [[215, 250]],          "keys": [[0, 1.5, 0.5, -2]] },
+    { "name": "yellow_cone",   "shape": "cone",     "size": [0.5, 1.5],    "color": "#f2c200", "hue": [[42, 68]],            "keys": [[0, 3, 0.75, 1.5]], "centroid_dy": -0.13, "tip": [0, 0.75, 0] },
+    { "name": "purple_pillar", "shape": "cylinder", "size": [0.3, 2.5],    "color": "#7a3fb0", "hue": [[258, 292]],          "keys": [[0, -1, 1.25, -4]], "tip": [0, 1.25, 0] },
+    { "name": "cyan_tower",    "shape": "box",      "size": [0.6, 1.8, 0.6], "color": "#00b8d4", "hue": [[172, 200]],        "keys": [[0, 4, 0.9, -4]], "tip": [0, 0.9, 0] },
+
+    { "name": "green_ball", "about": "rolls between the red cube and the yellow cone, STOPS for 2 s, then bends left behind the cube to the back left",
+      "shape": "sphere", "size": [0.3], "color": "#18a84a", "hue": [[95, 150]], "ease": "linear",
+      "keys": [[0, 0.5, 0.3, 4], [3, 0.5, 0.3, 1], [5, 0.5, 0.3, 1], [7, -1, 0.3, -1.5], [10, -3.5, 0.3, -2.5]] },
+    { "name": "orange_ball", "about": "circles the blue sphere once, radius 1.3, starting on its front side, counter-clockwise seen from above",
+      "shape": "sphere", "size": [0.25], "color": "#ff7a00", "hue": [[18, 36]], "orbit": { "center": [1.5, 0.25, -2], "radius": 1.3, "start_deg": 0, "turns": 1 } },
+    { "name": "magenta_block", "about": "waits at the left, slides fast to the right across the front between 2 s and 6 s, then waits",
+      "shape": "box", "size": [0.5, 0.5, 0.5], "color": "#e0249a", "hue": [[305, 338]], "ease": "linear",
+      "keys": [[0, -4.5, 0.25, 2.5], [2, -4.5, 0.25, 2.5], [6, 5, 0.25, 2.5], [10, 5, 0.25, 2.5]] }
+  ],
+  "camera": {
+    "fov": 45,
+    "about": "hold front -> orbit 60 deg right while dropping -> dolly in low to the right side -> pan right to the cyan tower -> crane up high while orbiting on to 150 deg",
+    "ease": "smooth",
+    "keys": [
+      [0,   0,   9, 4,   [0, 0.5, 0]],
+      [1.5, 0,   9, 4,   [0, 0.5, 0]],
+      [4,   60,  9, 2.5, [0, 0.5, 0]],
+      [6,   90,  6, 2.5, [0, 0.5, 0]],
+      [7.5, 90,  6, 2.5, [2.5, 0.8, -2.5]],
+      [10,  150, 7, 9,   [0, 0, 0]]
+    ]
+  }
+}

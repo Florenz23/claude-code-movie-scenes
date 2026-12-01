@@ -1,0 +1,17 @@
+# Character swap: shot 4 of the ski example with Bolt the robot in the skier's place. Two Gemini stills, made in ONE chat,
+# typed exactly as below. Vids then got the two stills plus the "shot4-bolt" line in ski-vids.prompt.txt.
+#
+# START still (frame 150). Three images attached: image 1 = the three.js frame of the Bolt scene (examples/ski/ski-bolt.json,
+# frame 150), image 2 = the robot's design sheet, image 3 = the finished photoreal start still of the SAME shot with the
+# skier (so slope, raptor and light stay identical and the new character drops into the same cut).
+
+Create an image: turn image 1 into a photorealistic 35 mm film still. Use image 1 only for the camera, the framing and where everything is, never for its low-poly look. In place of the person stands the small robot from image 2, exactly as he looks in image 2 (egg-shaped off-white head, one big glowing cyan lens eye under a half-closed lid, brass goggles on the forehead, bent antenna with a red light, round raspberry body with a yellow lightning bolt, satchel), real metal and painted plastic, worn and scuffed, standing on a small snowboard. He stands chest-up big in the frame on the right as in image 1, body turned to frame left, his eye looking back over his shoulder up the slope in fear. The snow slope, pine forest, overcast light, colour grade and the real velociraptor behind him on the left are exactly as in image 3. Real lens, 16:9, no text.
+
+# END still (frame 197), same chat. Two new images attached: image 1 = the three.js frame 197 of the Bolt scene,
+# image 2 = the finished photoreal end still of the same shot with the skier.
+
+Create an image: the next moment of the same shot, 2 seconds later. Turn the new image 1 into a photorealistic 35 mm film still; use it only for the camera, the framing and where everything is, never for its low-poly look. The robot is exactly the same robot as in your last image (same head, eye, goggles, antenna, raspberry body, satchel, snowboard). He has turned to frame left and is pushing off down the slope to the left on his snowboard, seen from his right side, slight motion blur, snow spraying. The raptor has leapt out of the frame. Snow slope, pine forest, overcast light and colour grade exactly as in the new image 2. Real lens, 16:9, no text.
+
+# The end still came back too wide (the robot small, mid-slope, from behind). One follow-up in the same chat fixed the framing:
+
+Create an image: same image, but match the framing of the three.js image 1 from my last message exactly: the camera is very close, the robot is big, chest-up, his head in the centre-left of the frame at mid-height and his body cut off by the bottom edge of the frame, the same size as the woman in image 2. We see him from behind his right shoulder as he turns away to frame left and pushes off, the eye just visible at the side of his head, a little motion blur. Same robot, same slope, forest and light.

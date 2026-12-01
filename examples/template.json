@@ -1,0 +1,25 @@
+{
+  "about": "Template for a new clip: two shots, two blocks, white grid floor. Copy to work/<name>/scene.json and replace every number with what you measured. Units: metres, seconds; fov in degrees (vertical); y is up; keys are [t, x, y, z].",
+  "duration": 4,
+  "fps": 24,
+  "size": [1280, 720],
+  "floor": 60,
+  "objects": [
+    { "name": "person", "about": "a block the size of a standing adult; y = half its height puts it on the floor; jumps to a new mark at the cut on frame 48: two keys 0.001 s apart, the second at (48 - 0.5) / 24",
+      "shape": "box", "size": [0.5, 1.75, 0.3], "color": "#d62828",
+      "keys": [[0, 0, 0.875, 0], [1.978, 0.6, 0.875, 0], [1.979, 2, 0.875, -3], [4, 2, 0.875, -3]] },
+    { "name": "car", "about": "hidden in shot 1 (y -200), drives through shot 2",
+      "shape": "box", "size": [1.8, 1.4, 4.4], "color": "#1f4fd6",
+      "keys": [[0, 0, -200, 0], [1.978, 0, -200, 0], [1.979, -8, 0.7, -6], [4, 6, 0.7, -6]],
+      "yaw_keys": [[0, 1.5708]] }
+  ],
+  "camera": {
+    "fov": 40, "ease": "linear",
+    "shots": [
+      { "name": "1 medium, eye level, slow push-in", "start": 0, "end": 2, "fov": 40,
+        "pos": [[0, 0, 1.6, 6], [2, 0, 1.6, 5]], "look": [[0, 0, 1.2, 0], [2, 0.6, 1.2, 0]] },
+      { "name": "2 wide from a low corner, long lens, pans with the car", "start": 2, "end": 4, "fov": 25,
+        "pos": [[2, 10, 0.6, 12], [4, 10, 0.6, 12]], "look": [[2, -4, 1.0, -6], [4, 4, 1.0, -5]] }
+    ]
+  }
+}

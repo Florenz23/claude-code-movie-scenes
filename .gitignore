@@ -1,0 +1,11 @@
+node_modules/
+work/
+out/
+.env
+.env.*
+*.mp4
+*.mov
+*.mkv
+*.webm
+.DS_Store
+__pycache__/

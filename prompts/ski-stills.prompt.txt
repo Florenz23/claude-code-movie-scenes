@@ -1,0 +1,16 @@
+# Photoreal stills for the ski copy (EN-67): one Gemini image per shot's first and last three.js frame (out/ski/NNNN.png).
+# Kling gets the FIRST still of each shot as its first frame; Google Vids gets first + last as its only two ingredients.
+# Same opening for every still; then the frame's line. Image 1 = the three.js frame. New chat per still.
+
+OPENING: Create an image: turn image 1 into a photorealistic 35 mm film still from a winter action film. Use image 1 only for the camera angle, the framing, and where everything is and how big, never for its low-poly look or its colours. Overcast daylight on snow, real lens, 16:9, no text, no logos.
+
+f0000 (shot 1 first): A woman ski racer in a blue race suit, blue helmet, orange mirrored goggles and a blonde braid stands on her skis on a snowy run in a pine forest, body square to the camera, head turned to the left. On the left edge, low in the snow, a real velociraptor crouches, jaws open.
+f0013 (shot 1 last): The same woman, same place; she now looks toward the camera. The velociraptor is at the left edge, low in the snow.
+f0014 (shot 2 first): Close-up of the same woman's face seen slightly from above, shoulders turned to the left, head turning back toward the lens, lips closed. Behind her, small and out of focus, a velociraptor in the snow.
+f0088 (shot 2 last): Close-up of her face, seen slightly from below, looking into the lens, mouth open in shock. Behind her, low and big at the left, a velociraptor running at the camera.
+f0089 (shot 3 first): Seen from behind her left with a long lens: she stands crouched on her skis holding her poles, looking up to the right; dense dark pines behind her; only a dark shape high in the trees at the top right.
+f0149 (shot 3 last): Same angle; the head and shoulders of a huge Tyrannosaurus rex look out of the pines at the top right, above and behind her.
+f0150 (shot 4 first): Chest-up across the slope: she looks back over her shoulder up the slope; behind her on the snow a velociraptor faces the camera, about to leap.
+f0197 (shot 4 last): Chest-up, motion blur: she pushes off to the left with her poles, the snow behind her empty, pines along the top.
+f0198 (shot 5 first): Low camera on the snow: she comes at the camera in a deep racing tuck on the right; behind her a huge Tyrannosaurus rex stands at the edge of the pine forest.
+f0239 (shot 5 last): Low camera on the snow, she is gone; a huge Tyrannosaurus rex stands at the edge of the pine forest, head lowered, jaws wide open in a roar, snow around its feet.

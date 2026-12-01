@@ -1,0 +1,20 @@
+{
+ "about": "Start boxes for tools/motion-track.py on the ski example's reference clip: [x0, y0, x1, y1] as fractions of the frame, set once per character per shot from a gridded frame (tools/grid.py); the tracker does the rest. Frame numbers count from 0.",
+ "cuts": [0, 14, 89, 150, 198, 240],
+ "fps": 24,
+ "tracks": [
+  {"name": "skier", "shot": 1, "frame": 0, "box": [0.66, 0.44, 0.83, 0.83]},
+  {"name": "raptor", "shot": 1, "frame": 0, "box": [0.0, 0.5, 0.4, 0.8]},
+  {"name": "head", "shot": 2, "frame": 60, "box": [0.41, 0.0, 0.85, 0.83]},
+  {"name": "raptor", "shot": 2, "frame": 60, "box": [0.05, 0.1, 0.28, 0.85]},
+  {"name": "skier", "shot": 3, "frame": 120, "box": [0.4, 0.4, 0.6, 1.0]},
+  {"name": "trex", "shot": 3, "frame": 120, "box": [0.65, 0.0, 0.85, 0.55]},
+  {"name": "skier", "shot": 4, "frame": 150, "box": [0.58, 0.33, 0.92, 1.0]},
+  {"name": "raptor", "shot": 4, "frame": 150, "box": [0.33, 0.3, 0.47, 0.73]},
+  {"name": "skier", "shot": 5, "frame": 198, "box": [0.38, 0.28, 0.66, 1.0]},
+  {"name": "trex", "shot": 5, "frame": 239, "box": [0.35, 0.05, 0.8, 0.82]},
+  {"name": "head", "shot": 3, "frame": 120, "box": [0.5, 0.39, 0.6, 0.55]},
+  {"name": "head", "shot": 4, "frame": 170, "box": [0.56, 0.2, 0.7, 0.5]},
+  {"name": "head", "shot": 5, "frame": 198, "box": [0.53, 0.28, 0.63, 0.52]}
+ ]
+}

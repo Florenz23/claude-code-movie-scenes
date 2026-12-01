@@ -1,0 +1,24 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Scene: one frame</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+</head><body>
+<script type="module">
+// One frame of a scene spec, at the spec's own size: scene.html?spec=examples/ski/ski.json&f=100 (open it through tools/serve.mjs).
+// ?look=real: natural colours and smooth shading (for a guide video a model should follow without copying the block look).
+// For render.mjs and tools/render-boxes.mjs: window.__paint(f) draws frame f, window.__boxes(f) returns every object's
+// screen box, window.__info = { width, height, fps, frames }, window.__ready.
+import { buildScene } from './scene.js';
+const q = new URLSearchParams(location.search);
+const spec = await (await fetch('./' + (q.get('spec') || 'examples/ski/ski.json'), { cache: 'no-store' })).json();
+if (q.get('look')) spec.look = q.get('look');
+const [W, H] = spec.size || [1280, 720];
+const s = buildScene(W, H, spec);
+document.body.appendChild(s.renderer.domElement);
+window.__paint = f => s.paint(f);
+window.__boxes = f => { s.paint(f); return s.boxes(); };
+window.__info = { width: W, height: H, fps: spec.fps, frames: Math.round(spec.duration * spec.fps) };
+window.__paint(+(q.get('f') || 0));
+window.__ready = true;
+</script>
+</body></html>

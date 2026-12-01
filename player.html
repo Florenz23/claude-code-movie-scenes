@@ -1,0 +1,85 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Scene player: reference vs three.js</title>
+<style>
+  html,body{margin:0;background:#111;color:#ddd;font:14px -apple-system,system-ui,sans-serif}
+  #stage{display:flex;gap:8px;padding:8px;justify-content:center}
+  .pane{display:flex;flex-direction:column;gap:4px}
+  .pane b{font-weight:600;color:#aaa}
+  video,canvas{width:min(48vw,960px)!important;height:auto!important;aspect-ratio:var(--ar,16/9);background:#000;display:block}
+  #hint{color:#888;text-align:center;padding:0 12px 12px}
+  #hint code{color:#bbb}
+  #bar{display:flex;gap:12px;align-items:center;padding:4px 12px 12px;justify-content:center;flex-wrap:wrap}
+  #scrub{width:min(70vw,1200px)}
+  button,select{background:#2a2a2a;color:#eee;border:1px solid #444;border-radius:6px;padding:6px 12px;font:inherit;cursor:pointer}
+  #info{font-variant-numeric:tabular-nums;min-width:260px}
+  #shot{color:#ffd27a}
+  #ticks{position:relative;width:min(70vw,1200px);height:10px;margin:0 auto}
+  #ticks i{position:absolute;top:0;width:2px;height:10px;background:#ffd27a}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+</head><body>
+<div id="stage">
+  <div class="pane" id="refPane"><b>Reference</b><video id="ref" muted playsinline preload="auto"></video></div>
+  <div class="pane"><b>three.js (live)</b><div id="gl"></div></div>
+</div>
+<div id="ticks"></div>
+<div id="bar">
+  <button id="play">▶ Play</button>
+  <input id="scrub" type="range" min="0" value="0">
+  <select id="speed"><option value="1">1×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option></select>
+  <span id="info"></span>
+</div>
+<div id="hint"></div>
+<script type="module">
+// Live player for a scene spec: player.html?spec=examples/ski/ski.json&ref=work/ski/ref.mp4
+// Plays the three.js scene in real time next to the reference clip (the clip is the clock while playing), scrub or step
+// frame by frame (space = play/pause, arrows = ±1 frame, shift+arrows = ±1 s). Reloads itself, keeping the frame,
+// whenever the spec or scene.js changes on disk. ref is a path inside this folder to a clip YOU downloaded (see
+// tools/fetch-clip.sh); without ref, or when the file is not there, the scene plays alone.
+import { buildScene, cameraAt } from './scene.js';
+const q = new URLSearchParams(location.search), specUrl = q.get('spec') || 'examples/ski/ski.json';
+let refUrl = q.get('ref');
+if (refUrl && !(await fetch('./' + refUrl, { method: 'HEAD' }).then(r => r.ok).catch(() => false))) {
+  document.getElementById('hint').innerHTML = `Reference clip <code>${refUrl.replace(/[<>&]/g, '')}</code> not found: showing the scene alone.`; refUrl = null; }
+else if (!refUrl) document.getElementById('hint').innerHTML = 'Scene alone. Add <code>&amp;ref=work/&lt;name&gt;/ref.mp4</code> to play it next to your reference clip.';
+const spec = await (await fetch('./' + specUrl, { cache: 'no-store' })).json(); spec.look = q.get('look') || 'real';
+const [SW, SH] = spec.size || [1280, 720]; document.documentElement.style.setProperty('--ar', `${SW}/${SH}`);
+const N = Math.round(spec.duration * spec.fps), s = buildScene(960, Math.round(960 * SH / SW), spec);
+document.getElementById('gl').appendChild(s.renderer.domElement);
+const ref = document.getElementById('ref'), scrub = document.getElementById('scrub'), info = document.getElementById('info'), btn = document.getElementById('play');
+scrub.max = N - 1;
+if (refUrl) ref.src = refUrl; else document.getElementById('refPane').style.display = 'none';
+for (const sh of spec.camera.shots || []) if (sh.start > 0) { const i = document.createElement('i'); i.style.left = (sh.start / spec.duration * 100) + '%'; i.title = sh.name; document.getElementById('ticks').appendChild(i); }
+let f = +(q.get('f') || 0), playing = false, t0 = 0, f0 = 0;
+const show = () => {
+  s.paint(f); scrub.value = f;
+  const c = cameraAt(spec.camera, f / spec.fps, spec);
+  info.innerHTML = `frame ${f} / ${N - 1} · ${(f / spec.fps).toFixed(2)} s<br><span id="shot">${c.shot || ''}</span>`;
+};
+const seek = g => { f = Math.max(0, Math.min(N - 1, g)); if (refUrl) ref.currentTime = (f + 0.5) / spec.fps; show(); };
+const speed = () => +document.getElementById('speed').value;
+function tick() {
+  if (!playing) return;
+  const g = refUrl ? Math.floor(ref.currentTime * spec.fps) : f0 + Math.floor((performance.now() - t0) / 1000 * spec.fps * speed());
+  if (g >= N - 1 || (refUrl && ref.ended)) { f = N - 1; pause(); show(); return; }
+  if (g !== f) { f = g; show(); }
+  requestAnimationFrame(tick);
+}
+function play() { if (f >= N - 1) seek(0); playing = true; btn.textContent = '❚❚ Pause'; t0 = performance.now(); f0 = f;
+  if (refUrl) { ref.playbackRate = speed(); ref.currentTime = f / spec.fps; ref.play(); } requestAnimationFrame(tick); }
+function pause() { playing = false; btn.textContent = '▶ Play'; if (refUrl) ref.pause(); }
+btn.onclick = () => playing ? pause() : play();
+scrub.oninput = () => { pause(); seek(+scrub.value); };
+document.getElementById('speed').onchange = () => { if (refUrl) ref.playbackRate = speed(); if (playing) { t0 = performance.now(); f0 = f; } };
+addEventListener('keydown', e => {
+  if (e.code === 'Space') { e.preventDefault(); playing ? pause() : play(); }
+  if (e.code === 'ArrowRight' || e.code === 'ArrowLeft') { e.preventDefault(); pause(); seek(f + (e.code === 'ArrowRight' ? 1 : -1) * (e.shiftKey ? spec.fps : 1)); }
+});
+ref.addEventListener('loadeddata', () => seek(f), { once: true });
+seek(f);
+// live reload: when the spec or the scene code changes, reload at the same frame
+const sig = async () => (await Promise.all([specUrl, 'scene.js'].map(u => fetch('./' + u, { cache: 'no-store' }).then(r => r.text())))).join('|');
+let last = await sig();
+setInterval(async () => { try { const now = await sig(); if (now !== last) { q.set('f', f); location.search = q.toString(); } } catch {} }, 1000);
+</script>
+</body></html>
